@@ -1,0 +1,142 @@
+/* competitive/styles.css */
+
+/* Dark Theme Variables based on Docs/UI/DarkTheme.md */
+:root {
+  --cp-bg: #0F172A;
+  --cp-surface: #1E293B;
+  --cp-border: #334155;
+  --cp-text-primary: #F8FAFC;
+  --cp-text-secondary: #94A3B8;
+  --cp-accent: #6366F1;
+  --cp-accent-hover: #4F46E5;
+  --cp-success: #22C55E;
+  --cp-danger: #EF4444;
+}
+
+body,
+html,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--cp-bg);
+}
+
+.cp-container {
+  background-color: var(--cp-bg);
+  color: var(--cp-text-primary);
+  min-height: 100vh;
+  padding: 2rem;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.cp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .cp-grid {
+    grid-template-columns: 350px 1fr;
+    /* Sidebar / Main */
+  }
+}
+
+/* Cards */
+.cp-card {
+  background-color: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.cp-card:hover {
+  border-color: var(--cp-accent);
+}
+
+/* Typography */
+.cp-heading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--cp-text-primary);
+}
+
+.cp-text-sub {
+  color: var(--cp-text-secondary);
+  font-size: 0.875rem;
+}
+
+.cp-stat-value {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--cp-accent);
+}
+
+/* Problem List */
+.cp-problem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+/* Problem Item */
+.cp-problem-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background-color: #1E293B;
+  /* Surface */
+  border-radius: 0.5rem;
+  border: 1px solid var(--cp-border);
+  cursor: pointer;
+}
+
+.cp-problem-item:hover {
+  background-color: #28354c;
+  /* Slightly lighter */
+}
+
+.cp-problem-item.completed {
+  border-left: 4px solid var(--cp-success);
+}
+
+.cp-checkbox {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 4px;
+  border: 2px solid var(--cp-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cp-checkbox.checked {
+  background-color: var(--cp-success);
+  border-color: var(--cp-success);
+  color: white;
+}
+
+/* Scrollbar */
+.cp-problem-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cp-problem-list::-webkit-scrollbar-track {
+  background: var(--cp-bg);
+}
+
+.cp-problem-list::-webkit-scrollbar-thumb {
+  background: var(--cp-border);
+  border-radius: 4px;
+}
